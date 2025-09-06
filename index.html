@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vue.js</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-light">
+    <div class="container py-4">
+
+        <header class="mb-4">
+            <h1 class="display-6 mb-1">Introducción a Vue.js</h1>
+        </header>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">Renderización Declarativa — Ejemplo 1</div>
+            <div class="card-body">
+                <div id="app" class="fs-4">
+                    {{ message }}
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">Renderización Declarativa — Ejemplo 2</div>
+            <div class="card-body">
+                <div id="app-2">
+                    <span class="d-inline-block p-3 bg-body-secondary rounded" v-bind:title="message">
+                        Mueva el mouse sobre mí durante unos segundos
+                        para ver mi título enlazado dinámicamente.
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-success text-white">Condicionales — v-if</div>
+            <div class="card-body">
+                <div id="app-3">
+                    <span class="badge bg-success mb-2" v-if="seen">Ahora me ves</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-success text-white">Bucles — v-for</div>
+            <div class="card-body">
+                <div id="app-4">
+                    <ol class="list-group list-group-numbered">
+                        <li class="list-group-item" v-for="todo in todos">
+                            {{ todo.text }}
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-info text-white">Manejando Interacciones del Usuario</div>
+            <div class="card-body">
+                <div id="app-5" class="mb-3">
+                    <p class="lead mb-2">{{ message }}</p>
+                    <button type="button" class="btn btn-primary me-2" v-on:click="reverseMessage">
+                        Mensaje invertido
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary" v-on:click="reset">
+                        Reset
+                    </button>
+                </div>
+
+                <div id="app-6">
+                    <label class="form-label">Editar mensaje</label>
+                    <input class="form-control mb-2" v-model="message" placeholder="Escribe aquí..." />
+                    <div class="alert alert-secondary mb-0">Vista previa: <strong>{{ message }}</strong></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-5">
+            <div class="card-header bg-warning">Composición con Componentes</div>
+            <div class="card-body">
+                <div id="app-7">
+                    <ol class="list-group list-group-numbered">
+                        <todo-item v-for="item in groceryList" v-bind:todo="item" v-bind:key="item.id"></todo-item>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <header class="mb-4">
+            <h1 class="display-6 mb-1">La instancia Vue</h1>
+        </header>
+
+        <div id="app-8">
+            <img src="img/lifecycle.png" alt="" height="800px" class="center" />
+        </div>
+
+        <header class="mb-4">
+            <h1 class="display-6 mb-1">Sintaxis de Template</h1>
+        </header>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">Interpolaciones — Ejemplo 1</div>
+            <div class="card-body">
+                <div id="app-8">
+                    <p>Using mustaches: {{ rawHtml }}</p>
+                    <p>Using v-html directive: <span v-html="rawHtml"></span></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">Argumentos — v-bind</div>
+            <div class="card-body" id="app-10">
+                <label class="form-label">URL</label>
+                <input class="form-control mb-3" v-model="url" placeholder="https://umg.edu.gt/miumg/" />
+                <a class="btn btn-primary" v-bind:href="url" target="_blank" rel="noopener noreferrer">
+                    Ir al enlace (href enlazado)
+                </a>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-warning">Modificadores — .prevent</div>
+            <div class="card-body" id="app-12">
+                <form class="row g-2" v-on:submit.prevent="onSubmit">
+                    <div class="col-md-6">
+                        <label class="form-label">Email</label>
+                        <input class="form-control" type="email" v-model="email" required>
+                    </div>
+                    <div class="col-12">
+                        <button class="btn btn-warning" type="submit">Enviar</button>
+                    </div>
+                </form>
+                <div v-if="submitted" class="alert alert-success mt-3 mb-0">
+                    Enviado (submit prevenido). Valor: <strong>{{ email }}</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-5">
+            <div class="card-header bg-dark text-white">Modo abreviado — v-bind / v-on</div>
+            <div class="card-body" id="app-13">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6 class="text-muted">Sintaxis completa</h6>
+                        <a class="btn btn-outline-dark me-2" v-bind:href="url" target="_blank"
+                            rel="noopener noreferrer">
+                            v-bind:href
+                        </a>
+                        <button class="btn btn-outline-dark" v-on:click="doSomething">v-on:click</button>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-muted">Abreviada</h6>
+                        <a class="btn btn-dark me-2" :href="url" target="_blank" rel="noopener noreferrer">:href</a>
+                        <button class="btn btn-dark" @click="doSomething">@click</button>
+                    </div>
+                </div>
+                <p class="mt-3 mb-0 text-muted">Clicks: <strong>{{ clicks }}</strong> | URL actual: {{ url }}</p>
+            </div>
+        </div>
+
+        <header class="mb-4">
+            <h1 class="display-6 mb-1">Propiedades Computadas y Observadores</h1>
+        </header>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-warning">Propiedad Computada vs Watch — (watchers)</div>
+            <div class="card-body" id="app-16">
+                <div class="row gy-2">
+                    <div class="col-md-4">
+                        <label class="form-label">Nombre</label>
+                        <input class="form-control" v-model="firstName">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Apellido</label>
+                        <input class="form-control" v-model="lastName">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Full name (actualizado por watch)</label>
+                        <input class="form-control" v-model="fullName" readonly>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-success text-white">Propiedad Computada — (versión recomendada)</div>
+            <div class="card-body" id="app-17">
+                <div class="row gy-2">
+                    <div class="col-md-4">
+                        <label class="form-label">Nombre</label>
+                        <input class="form-control" v-model="firstName">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Apellido</label>
+                        <input class="form-control" v-model="lastName">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Full name (computed)</label>
+                        <input class="form-control" :value="fullName" readonly>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-secondary text-white">Setter Computado (get/set)</div>
+            <div class="card-body" id="app-18">
+                <div class="row gy-2">
+                    <div class="col-md-4">
+                        <label class="form-label">Nombre</label>
+                        <input class="form-control" v-model="firstName">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Apellido</label>
+                        <input class="form-control" v-model="lastName">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Nombre completo (v-model al computed)</label>
+                        <input class="form-control" v-model="fullName">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-5">
+            <div class="card-header bg-dark text-white">Watchers — Sí/No (con debounce)</div>
+            <div class="card-body" id="app-19">
+                <p>
+                    Haz una pregunta de sí/no:
+                    <input class="form-control" v-model="question" placeholder="¿Debería aprender Vue?">
+                </p>
+                <div class="alert" :class="answerClass" role="alert">{{ answer }}</div>
+
+            </div>
+        </div>
+
+        <header class="mb-4">
+            <h1 class="display-6 mb-1">Ejercicio práctico</h1>
+        </header>
+
+        <div class="card shadow-sm mb-5">
+            <div class="card-header bg-dark text-white">Ejercicio práctico — Computed vs Método</div>
+            <div class="card-body">
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <h5 class="mb-3">A. Computed (con caché)</h5>
+                        <div id="app-20">
+                            <label class="form-label">Tu nombre</label>
+                            <input class="form-control mb-2" v-model="name" placeholder="Escribe tu nombre...">
+
+                            <div class="mb-2">
+                                <button class="btn btn-outline-secondary btn-sm me-2" @click="tick++">
+                                    Clicks = {{ tick }}
+                                </button>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" id="auto20" v-model="auto">
+                                    <label class="form-check-label" for="auto20">Auto Clicks</label>
+                                </div>
+                            </div>
+
+                            <p class="lead mb-0">Bienvenida: {{ welcomeComputed }}</p>
+
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <h5 class="mb-3">B. Método (sin caché)</h5>
+                        <div id="app-21">
+                            <label class="form-label">Tu nombre</label>
+                            <input class="form-control mb-2" v-model="name" placeholder="Escribe tu nombre...">
+
+                            <div class="mb-2">
+                                <button class="btn btn-outline-secondary btn-sm me-2" @click="tick++">
+                                    Clicks = {{ tick }}
+                                </button>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" id="auto21" v-model="auto">
+                                    <label class="form-check-label" for="auto21">Auto Clicks</label>
+                                </div>
+                            </div>
+                            <p class="lead mb-0">Bienvenida: {{ welcomeMethod() }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
